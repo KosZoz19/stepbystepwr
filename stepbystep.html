@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Step by Step – Курси англійської та польської</title>
+  <style>
+   :root{
+  --color-blue: #0057b7;
+  --color-yellow: #ffc400;       /* було #ffd700 → тепер яскравіше */
+  --color-yellow-200:#fff2a6;    /* світлий фон жовтої картки */
+  --color-yellow-300:#ffe36b;    /* бордер/акцент */
+  --color-white:#ffffff;
+  --color-dark:#222222;
+  --color-light:#f5f7fb;
+}
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: var(--color-white);
+      color: var(--color-dark);
+      line-height: 1.6;
+    }
+    details {
+  background: var(--color-light);
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  cursor: pointer;
+}
+details summary {
+  cursor: pointer;
+  padding: 10px;
+  font-weight: bold;
+  background: var(--color-light);
+  border-radius: 8px;
+  position: relative;
+  padding-right: 30px;
+}
+details summary::after {
+  content: '+';
+  position: absolute;
+  right: 15px;
+  font-size: 18px;
+}
+details[open] summary::after {
+  content: '–';
+}
+details p {
+  padding: 10px 15px;
+  margin: 0;
+  background: #fff;
+  border-left: 3px solid var(--color-blue);
+  border-radius: 0 0 8px 8px;
+}
+summary {
+  font-weight: bold;
+  color: var(--color-blue);
+  margin-bottom: 10px;
+}
+details[open] {
+  background: #eef5ff;
+}
+.contact-section {
+  background: var(--color-light);
+  padding: 60px 20px;
+  text-align: center;
+}
+.contact-subtitle {
+  margin-top: -10px;
+  margin-bottom: 30px;
+  color: #555;
+  font-size: 16px;
+}
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  max-width: 400px;
+  margin: auto;
+}
+.contact-form input,
+.contact-form textarea {
+  padding: 12px;
+  font-size: 16px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+.contact-form button {
+  background: var(--color-yellow);
+  color: var(--color-dark);
+  border: none;
+  border-radius: 6px;
+  padding: 12px;
+  font-size: 16px;
+  cursor: pointer;
+}
+.contact-form button:hover {
+  background: #fcd000;
+}
+.social-links {
+  margin-top: 30px;
+}
+.social-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--color-blue);
+  font-weight: bold;
+  font-size: 18px;
+}
+.social-links img {
+  width: 24px;
+  height: 24px;
+}
+
+.site-footer {
+  background: var(--color-blue);
+  color: white;
+  text-align: center;
+  padding: 20px;
+  font-size: 14px;
+  margin-top: 40px;
+}
+.testimonials-section {
+  padding: 60px 20px;
+  background: #f9fbff;
+  border-radius: 16px;
+  max-width: 1000px;
+  margin: auto;
+}
+.section-title {
+  text-align: center;
+  color: var(--color-blue);
+  margin-bottom: 40px;
+}
+.testimonials-grid {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.testimonial-card {
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  padding: 20px;
+  max-width: 280px;
+  flex: 1 1 260px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 0.3s ease;
+}
+.testimonial-card:hover {
+  transform: translateY(-5px);
+}
+.testimonial-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+.avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.subtitle {
+  font-size: 14px;
+  color: #666;
+}
+.stars {
+  color: #ffc107;
+  font-size: 16px;
+  margin: 0;
+}
+.feedback {
+  font-size: 15px;
+  color: #333;
+  font-style: italic;
+  margin-top: 0;
+}
+@media (max-width: 600px) {
+  .testimonials-grid {
+    flex-direction: column;
+    gap: 15px;
+  }
+  .testimonial-card {
+    max-width: 100%;
+  }
+}
+.faq-section {
+  padding: 60px 20px;
+  background: #fdfdfd;
+  border-radius: 16px;
+  max-width: 900px;
+  margin: auto;
+}
+.section-title {
+  text-align: center;
+  color: var(--color-blue);
+  margin-bottom: 30px;
+}
+.faq-container {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.faq-item {
+  background: #f5f8ff;
+  border-left: 4px solid var(--color-blue);
+  border-radius: 10px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+}
+.faq-question {
+  background: none;
+  border: none;
+  outline: none;
+  font-size: 16px;
+  font-weight: bold;
+  width: 100%;
+  text-align: left;
+  padding: 15px 20px;
+  color: var(--color-dark);
+  cursor: pointer;
+  position: relative;
+}
+.faq-question::after {
+  content: '+';
+  position: absolute;
+  right: 20px;
+  font-size: 20px;
+}
+.faq-item.active .faq-question::after {
+  content: '–';
+}
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease, padding 0.3s ease;
+  padding: 0 20px;
+}
+.faq-item.active .faq-answer {
+  max-height: 300px;
+  padding: 10px 20px 15px;
+}
+.faq-answer p {
+  margin: 0;
+  font-size: 15px;
+  color: #333;
+}
+@media (max-width: 600px) {
+  .faq-question {
+    font-size: 15px;
+  }
+  .faq-answer p {
+    font-size: 14px;
+  }
+}
+.about-us {
+  padding: 60px 20px;
+  background: #f3f7ff;
+  border-radius: 16px;
+  margin: 40px auto;
+  max-width: 950px;
+}
+.about-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+.about-text {
+  flex: 1 1 60%;
+  font-size: 16px;
+  color: #222;
+}
+.about-text p {
+  margin-bottom: 15px;
+  line-height: 1.6;
+}
+.about-points {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.about-points li {
+  background: #fff;
+  border-left: 4px solid #0057b7;
+  padding: 10px 15px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+.about-img {
+  flex: 1 1 30%;
+  text-align: center;
+}
+.about-img img {
+  width: 120px;
+}
+@media (max-width: 600px) {
+  .about-wrapper {
+    flex-direction: column;
+    text-align: center;
+  }
+  .about-text {
+    flex: 1 1 100%;
+  }
+  .about-img img {
+    width: 100px;
+    margin-top: 20px;
+  }
+}
+.features {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 30px;
+}
+.feature-card {
+  background: var(--color-light);
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  padding: 20px;
+  max-width: 250px;
+  text-align: center;
+}
+.feature-card h3 {
+  color: var(--color-blue);
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+.feature-card p {
+  font-size: 15px;
+  color: var(--color-dark);
+}
+
+    header, section {
+      padding: 60px 20px;
+      max-width: 900px;
+      margin: auto;
+    }
+    h1, h2, h3 {
+      text-align: center;
+    }
+  .offers {
+  display: grid;
+  gap: 30px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  padding: 0 10px;
+}
+.offer {
+  background: #f9f9f9;
+  padding: 25px 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  transition: transform 0.3s ease;
+  text-align: left;
+}
+.offer:hover {
+  transform: translateY(-4px);
+}
+.offer h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px; /* відстань між іконкою та текстом */
+  margin: 0 0 10px 0;
+  font-size: 18px;
+  font-weight: bold;
+  line-height: 1.4;
+}
+
+.offer h3 span.icon {
+  font-size: 1.4em; /* розмір емодзі або іконки */
+  flex-shrink: 0;   /* щоб іконка не стискалась */
+}
+.offer p {
+  font-size: 15px;
+  color: #444;
+  margin: 0;
+  line-height: 1.5;
+}
+    button {
+      display: block;
+      margin: 20px auto 0;
+      padding: 12px 24px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      background: var(--color-yellow);
+      color: var(--color-dark);
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background: #fcd000;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      max-width: 400px;
+      margin: auto;
+    }
+    input, select, textarea {
+      padding: 10px;
+      font-size: 16px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 14px;
+      background: var(--color-blue);
+      color: var(--color-white);
+    }
+    .testimonials {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 30px;
+}
+.testimonial {
+  background: var(--color-light);
+  border-left: 4px solid var(--color-yellow);
+  padding: 20px;
+  border-radius: 8px;
+}
+.testimonial p {
+  font-style: italic;
+  margin: 0 0 10px 0;
+}
+.testimonial span {
+  font-weight: bold;
+  color: var(--color-blue);
+}
+img {
+  max-width: 100%;
+  height: auto;
+}
+.hero{
+  text-align:center;
+  padding:48px 20px 36px;
+}
+.hero-logo{
+  max-width:200px;
+  display:block;
+  margin:0 auto 18px;
+}
+.hero-title{
+  margin:0 0 18px;
+  font-size: clamp(24px, 5.5vw, 36px);
+  line-height:1.25;
+  font-weight: 800;
+  color:#111;
+}
+.hero-city{
+  color:#0057b7;
+  padding: 0 .25em;
+  border-radius: .4em;
+}
+
+.cta-btn{
+  position:relative;
+  display:inline-block;
+  margin-top:10px;
+  padding:14px 26px;
+  border:none;
+  border-radius:12px;
+  font-size: clamp(15px, 4vw, 18px);
+  font-weight:800;
+  cursor:pointer;
+  color:#111;
+  background: linear-gradient(135deg,#ffd700 0%,#ffcf09 50%,#ffd700 100%);
+  box-shadow: 0 6px 18px rgba(255,215,0,.55), 0 2px 0 rgba(0,0,0,.05) inset;
+  overflow:hidden;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.cta-btn:hover{ transform: translateY(-1px); box-shadow:0 10px 24px rgba(255,215,0,.6); }
+.cta-btn:active{ transform: translateY(0); }
+
+.cta-btn .shine{
+  content:"";
+  position:absolute;
+  top:0; left:-60%;
+  width:50%; height:100%;
+  background: linear-gradient(120deg, rgba(255,255,255,.0) 0%, rgba(255,255,255,.55) 50%, rgba(255,255,255,0) 100%);
+  transform: skewX(-25deg);
+  animation: shine 2.2s linear infinite;
+}
+@keyframes shine{ 0%{ left:-60%; } 100%{ left:160%; } }
+
+/* accessibility: reduce motion */
+@media (prefers-reduced-motion: reduce){
+  .cta-btn .shine{ animation:none; display:none; }
+}
+.btn-send{
+  position:relative;
+  display:inline-block;
+  padding:14px 28px;
+  font-size:18px;
+  font-weight:800;
+  border:none;
+  border-radius:12px;
+  cursor:pointer;
+  color:#111;
+  background: linear-gradient(135deg, #ffd500 0%, #ffc400 60%, #ffb800 100%);
+  box-shadow: 0 10px 26px rgba(255,196,0,.55), 0 2px 0 rgba(0,0,0,.06) inset;
+  transition: transform .18s ease, box-shadow .18s ease;
+  overflow:hidden;
+}
+.btn-send:hover{ transform: translateY(-1px); box-shadow:0 12px 28px rgba(255,215,0,.6); }
+.btn-send:active{ transform: translateY(0); }
+.btn-send::after{
+  content:"";
+  position:absolute; inset:0;
+  background: radial-gradient(ellipse at 30% -50%, rgba(255,255,255,.55), transparent 60%);
+  opacity:.7; pointer-events:none;
+}
+button:hover, .btn-send:hover{
+  box-shadow: 0 14px 32px rgba(255,196,0,.65);
+}
+
+/* жовті картки курсів */
+.offer.is-yellow{
+  background: var(--color-yellow-200);
+  border-left: 8px solid var(--color-yellow-300);
+}
+
+/* сині картки без змін, але трохи контрасту */
+.offer.is-blue{
+  background: #e6f1ff;
+  border-left: 8px solid #5aa9ff;
+}
+   .price {
+    font-size: 1.1rem;
+    font-weight: bold;
+    padding: 6px 12px;
+    border-radius: 8px;
+    display: inline-block;
+    margin-top: 10px;
+  }
+
+  /* Синій фон курсу → жовтий фон ціни */
+  .is-blue .price {
+    background: #FFD600; /* насичений жовтий */
+    color: #000; /* чорний текст для контрасту */
+  }
+
+  /* Жовтий фон курсу → синій фон ціни */
+  .is-yellow .price {
+    background: #0044AA; /* насичений синій */
+    color: #fff; /* білий текст для контрасту */
+  }
+  /* ===== Mobile polish for Stepiky & Values ===== */
+@media (max-width: 600px){
+  /* секція Stepiky */
+  #stepiky{
+    padding: 32px 14px !important;
+    background: linear-gradient(135deg, #ffd600 0%, #ffe36b 100%) !important;
+  }
+  #stepiky h2{
+    font-size: 1.4rem !important;
+    margin-bottom: 14px !important;
+    line-height: 1.2;
+  }
+  #stepiky p{
+    font-size: .98rem !important;
+    line-height: 1.55 !important;
+    margin-bottom: 18px !important;
+    text-align: left;           /* читабельніше на мобільному */
+  }
+  #stepiky .card{
+    padding: 14px !important;
+    border-radius: 12px !important;
+    box-shadow: 0 6px 16px rgba(0,0,0,.08) !important;
+  }
+  /* грід у колонку, великий зазор для «дихання» */
+  #stepiky > div > div{
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+  }
+  /* емодзі в заголовках — компактніше */
+  #stepiky .card h3{
+    font-size: 1.02rem !important;
+    display: flex; align-items: center; gap: 8px;
+    margin: 0 0 6px;
+  }
+  #stepiky .card h3::before{
+    content: "⭐";
+    font-size: 1.15rem;
+    line-height: 1;
+  }
+
+  /* відступ від Stepiky до наступної секції */
+  #stepiky + #values{
+    margin-top: 28px !important;
+  }
+
+  /* секція Наші цінності */
+  #values{
+    padding: 32px 14px !important;
+    margin: 28px 12px 0 !important;    /* невеликий внутрішній відступ від країв */
+    border-width: 1.5px !important;    /* тонша рамка на мобільному */
+    border-radius: 12px !important;
+    background: #fff7c4 !important;    /* трохи контрастніше, ніж було */
+  }
+  #values h2{
+    font-size: 1.35rem !important;
+    margin-bottom: 12px !important;
+  }
+  #values p{
+    font-size: .98rem !important;
+    line-height: 1.55 !important;
+    text-align: left;
+    margin-bottom: 16px !important;
+  }
+  #values ul{
+    padding-left: 0 !important;
+    margin: 0 !important;
+  }
+  #values li{
+    font-size: .98rem !important;
+    line-height: 1.55 !important;
+    padding: 10px 12px;
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,.05);
+    margin-bottom: 10px;
+    display: flex; gap: 8px; align-items: flex-start;
+  }
+  #values li::before{
+    content: "•";
+    color: #0a2a6b; font-weight: 900; margin-right: 6px;
+  }
+}
+
+/* легке зменшення руху для тих, хто не любить анімації */
+@media (prefers-reduced-motion: reduce){
+  #stepiky .card, .offer{ transition: none !important; animation: none !important; }
+}
+/* мобільні піджими */
+@media (max-width:600px){
+  .hero{ padding:36px 14px 28px; }
+  .hero-logo{ max-width:150px; }
+}
+
+
+   
+     @media (max-width: 600px) {
+      header, section {
+        padding: 30px 12px;
+      }
+      h1 {
+        font-size: 24px;
+      }
+      h2 {
+        font-size: 20px;
+      }
+      h3 {
+        font-size: 16px;
+      }
+      .offers {
+        grid-template-columns: 1fr;
+        padding: 0;
+      }
+      .offer {
+        padding: 15px;
+      }
+      .offer h3 {
+        font-size: 14px;
+      }
+      .offer p {
+        font-size: 12px;
+      }
+      button {
+        font-size: 14px;
+        padding: 10px 16px;
+      }
+      .testimonial {
+        padding: 15px;
+      }
+      .testimonial p {
+        font-size: 13px;
+      }
+      .testimonial span {
+        font-size: 13px;
+      }
+      input, select, textarea {
+        font-size: 14px;
+      }
+      img{
+        width:150px
+      }
+    }
+  
+  </style>
+</head>
+
+<body>
+<header class="hero" data-aos="fade-up">
+  <img src="logo.png" alt="Step by Step logo" class="hero-logo">
+
+  <h1 class="hero-title">
+    ЕФЕКТИВНЕ ВИВЧЕННЯ АНГЛІЙСЬКОЇ МОВИ У
+    <span class="hero-city">ВРОЦЛАВІ</span>
+  </h1>
+
+  <button class="cta-btn"
+    onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+    Записатись на <u>безкоштовне</u> заняття
+    <span class="shine"></span>
+  </button>
+</header>
+<section id="offers" data-aos="fade-up" style="background: #ffffff; padding: 60px 20px;">
+  <h2 style="text-align: center; font-size: 2rem; font-weight: bold; margin-bottom: 40px;">Наші курси</h2>
+  <div class="offers">
+    
+    <div class="offer is-yellow">
+      <h3>👧 Step 1 — Учуся читати англійською (7–8 років)</h3>
+      <p>Заняття у формі гри, розвиток базової граматики та читання. Весело і пізнавально!</p>
+      <p class="price">💰 2×50 хв/тиждень — 340 zł/міс, пакет учня — 310 zł</p>
+    </div>
+
+    <div class="offer is-blue">
+      <h3>🧒 Step 2 — Англійська на 6 балів (9–11 років)</h3>
+      <p>Словниковий запас, граматика, слухання й говоріння — усе в одному курсі для школярів.</p>
+      <p class="price">💰 2×50 хв/тиждень — 340 zł/міс, пакет учня — 310 zł</p>
+    </div>
+
+    <div class="offer is-yellow">
+      <h3>👦 Step 3 — Цікавий світ англійської (11–12 років)</h3>
+      <p>Більше граматики, більше корисної лексики, більше говоріння та аудіювання. Вдосконалюємо наші знання!</p>
+      <p class="price">💰 2×50 хв/тиждень — 340 zł/міс, пакет учня — 310 zł</p>
+    </div>
+
+    <div class="offer is-blue">
+      <h3>🎓 Англійська для підлітків (13–17 років)</h3>
+      <p>Підготовка до екзаменів, фокусуємо увагу на розвитку та вдосконаленні навичок читання, говоріння, аудіювання та письма.</p>
+      <p class="price">💰 2×60 хв/тиждень — 350 zł/міс, пакет учня — 320 zł</p>
+    </div>
+
+    <div class="offer is-yellow">
+      <h3>📝 Підготовка до екзамену (8 клас)</h3>
+      <p>30+ тестів, пояснення форматів, стратегій і чітке розуміння структури екзамену.</p>
+      <p class="price">💰 2×60 хв/тиждень — 350 zł/міс, пакет учня — 320 zł</p>
+    </div>
+
+    <div class="offer is-blue">
+      <h3>🧑‍💼 Англійська для дорослих (A1–B1)</h3>
+      <p>Гнучкий підхід, приємна атмосфера, акцент на практику. Почни говорити впевнено!</p>
+      <p class="price">💰 2×90 хв/тиждень — 440 zł/міс, пакет учня — 410 zł</p>
+    </div>
+
+  </div>
+</section>
+<section id="stepiky" style="background: linear-gradient(135deg, #FFD600, #FFEA80); padding: 60px 20px; color: #000;" data-aos="fade-up">
+  <div style="max-width: 900px; margin: auto; text-align: center;">
+    <h2 style="font-size: 2rem; font-weight: bold; margin-bottom: 20px;">🎯 Мотиваційна система <span style="color: #0044AA;">Stepiky</span></h2>
+    <p style="font-size: 1.2rem; margin-bottom: 30px;">
+      Наша унікальна методика <strong>Stepiky</strong> допомагає дітям зберігати мотивацію та концентрацію завдяки продуманій структурі занять. Це не просто уроки — це захоплива пригода!
+    </p>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; text-align: left;">
+      <div style="background:#fff; padding:20px; border-radius:12px; box-shadow:0 4px 10px rgba(0,0,0,0.1);">
+        <h3 style="color:#0044AA;">⏳ Техніка Pomodoro</h3>
+        <p>20 хвилин інтенсивного навчання + 5 хвилин активної перерви для збереження концентрації.</p>
+      </div>
+
+      <div style="background:#fff; padding:20px; border-radius:12px; box-shadow:0 4px 10px rgba(0,0,0,0.1);">
+        <h3 style="color:#0044AA;">📋 Персональний підхід</h3>
+        <p>Кожен урок готується індивідуально та перевіряється методистом для найкращого результату.</p>
+      </div>
+
+      <div style="background:#fff; padding:20px; border-radius:12px; box-shadow:0 4px 10px rgba(0,0,0,0.1);">
+        <h3 style="color:#0044AA;">💬 Постійна комунікація</h3>
+        <p>Учні багато говорять англійською на уроці, долаючи мовний бар’єр з перших занять.</p>
+      </div>
+
+      <div style="background:#fff; padding:20px; border-radius:12px; box-shadow:0 4px 10px rgba(0,0,0,0.1);">
+        <h3 style="color:#0044AA;">🏆 Високі результати</h3>
+        <p>Випускники складають міжнародні іспити на рівнях C1–C2 та вступають до європейських вишів.</p>
+      </div>
+
+      <!-- Новий пункт 1 -->
+      <div style="background:#fff; padding:20px; border-radius:12px; box-shadow:0 4px 10px rgba(0,0,0,0.1);">
+        <h3 style="color:#0044AA;">📈 Контроль прогресу</h3>
+        <p>Регулярні міні-тести, щотижневий фідбек і звіти для батьків — кожен бачить свій реальний розвиток.</p>
+      </div>
+
+      <!-- Новий пункт 2 -->
+      <div style="background:#fff; padding:20px; border-radius:12px; box-shadow:0 4px 10px rgba(0,0,0,0.1);">
+        <h3 style="color:#0044AA;">💻 Сучасні технології</h3>
+        <p>Інтерактивні платформи, онлайн-завдання та мультимедіа роблять уроки динамічними й захопливими.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="values" data-aos="fade-up" 
+         style="background:#fff9d9; padding:60px 20px; text-align:center; color:#0a2a6b; margin-top:60px; border:2px solid #0a2a6b; border-radius:10px;">
+  <h2 style="font-size:2rem; font-weight:bold; margin-bottom:20px;">🌟 Наші цінності</h2>
+  <p style="max-width:800px; margin:0 auto 30px; font-size:1.1rem; line-height:1.6;">
+    Ми будуємо навчання на основі довіри, мотивації та постійного розвитку кожного учня.
+    Діти залишаються з нами роками, а наші викладачі супроводжують їх на кожному етапі.
+  </p>
+
+  <ul style="max-width:800px; margin:0 auto; text-align:left; font-size:1.1rem; line-height:1.6; list-style:none; padding-left:0;">
+    <li>🤝 Тривалі стосунки між учнем і викладачем.</li>
+    <li>👥 Групові заняття, підібрані за віком і рівнем.</li>
+    <li>📝 Перевірка рівня знань перед стартом курсу.</li>
+    <li>📚 Амбітна програма та авторські матеріали.</li>
+    <li>💻 Додаткові ресурси онлайн.</li>
+    <li>📞 Постійна підтримка викладача.</li>
+    <li>📈 Щоденний моніторинг прогресу учнів.</li>
+  </ul>
+</section>
+
+<!-- Dlaczego Step by Step -->
+<section class="why-us" style="padding: 60px 20px; max-width: 1200px; margin: auto;">
+  <h2 style="text-align: center; margin-bottom: 40px;" data-aos="fade-up">Чому обирають Step by Step?</h2>
+  <div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: center;">
+    <div class="why-card" data-aos="fade-up" style="flex: 1 1 220px; background: #f9f9f9; padding: 20px; border-radius: 10px; text-align: center;">
+      <div style="font-size: 2rem;">🎓</div>
+      <h3>21 рік досвіду</h3>
+      <p>Професійні вчителі та моніторинг успіхів кожного учня</p>
+    </div>
+    <div class="why-card" data-aos="fade-up" data-aos-delay="100" style="flex: 1 1 220px; background: #f9f9f9; padding: 20px; border-radius: 10px; text-align: center;">
+      <div style="font-size: 2rem;">🧑‍🏫</div>
+      <h3>Індивідуальний підхід</h3>
+      <p>Програма адаптована до рівня та потреб кожного</p>
+    </div>
+    <div class="why-card" data-aos="fade-up" data-aos-delay="200" style="flex: 1 1 220px; background: #f9f9f9; padding: 20px; border-radius: 10px; text-align: center;">
+      <div style="font-size: 2rem;">🚀</div>
+      <h3>Швидкі результати</h3>
+      <p>Методи, які реально працюють і дають ефект</p>
+    </div>
+    <div class="why-card" data-aos="fade-up" data-aos-delay="300" style="flex: 1 1 220px; background: #f9f9f9; padding: 20px; border-radius: 10px; text-align: center;">
+      <div style="font-size: 2rem;">💻</div>
+      <h3>Онлайн доступ</h3>
+      <p>Можна підключитися до занять навіть на відстані</p>
+    </div>
+  </div>
+<section class="about-us" data-aos="fade-up">
+  <h2 class="section-title">Про нас</h2>
+  <div class="about-wrapper">
+    <div class="about-text">
+      <p>
+        Ми — команда сертифікованих викладачів з <strong>21-річним досвідом</strong>. Навчаємо дітей та дорослих <strong>ефективно, цікаво та сучасно</strong>. Використовуємо британські матеріали, мультимедіа та власну систему мотивації.
+      </p>
+      <ul class="about-points">
+        <li>✔ Індивідуальний підхід до кожного учня</li>
+        <li>✔ Інтерактивні уроки наживо</li>
+        <li>✔ Онлайн і офлайн формати</li>
+        <li>✔ Позитивна атмосфера навчання</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section class="faq-section" data-aos="fade-up">
+  <h2 class="section-title">Поширені питання</h2>
+  <div class="faq-container">
+    <div class="faq-item">
+      <button class="faq-question">Чи можна долучитися до курсу після його початку?</button>
+      <div class="faq-answer">
+        <p>Так, ви можете приєднатися в будь-який момент. Ми допоможемо наздогнати матеріал.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question">Чи є заняття онлайн?</button>
+      <div class="faq-answer">
+        <p>Так, за потреби учні можуть приєднуватися до занять онлайн через Google Meet.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question">Який рівень англійської у викладачів?</button>
+      <div class="faq-answer">
+        <p>Усі наші викладачі мають сертифікати рівня C1–C2 та проходять регулярні тренінги.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="contact" data-aos="fade-up" class="contact-section">
+  <h2 class="section-title">Зв'язатися з нами</h2>
+  <p class="contact-subtitle">Залиште заявку – і ми з вами зв'яжемось найближчим часом!!!</p>
+  <form class="contact-form">
+    <input type="text" name="name" placeholder="Ім'я та прізвище" required>
+    <input type="email" name="email" placeholder="Email" required>
+    <input type="tel" name="phone" placeholder="Телефон">
+    <textarea name="message" rows="4" placeholder="Коментар (обов'язково)"></textarea>
+    <button type="submit" class="btn-send">Надіслати</button>
+  </form>
+
+  <div class="social-links">
+    <a href="https://instagram.com/stepbystep" target="_blank">
+      <img src="https://cdn-icons-png.flaticon.com/512/1384/1384063.png" alt="Instagram">
+      @stepbystep
+    </a>
+  </div>
+</section>
+  <section class="testimonials-section" data-aos="fade-up">
+  <h2 class="section-title">Відгуки наших клієнтів</h2>
+  <div class="testimonials-grid">
+
+    <div class="testimonial-card">
+  <div class="testimonial-header">
+    <img src="unnamed.png" alt="Софія Голоцван" class="avatar">
+    <div>
+      <strong>Софія Голоцван</strong><br>
+      <span class="subtitle">2 тижні тому</span>
+    </div>
+  </div>
+  <p class="stars">★★★★★</p>
+  <p class="feedback">Пані Світлана — це просто знахідка 😊 Щиро рекомендую її як неймовірну викладачку англійської мови. Вона весела, доступно пояснює й завжди підтримає. Завдяки її урокам я почала говорити англійською впевненіше вже за кілька тижнів.</p>
+</div>
+
+<div class="testimonial-card">
+  <div class="testimonial-header">
+    <img src="unnamed (1).png" alt="Alena Kirsanova" class="avatar">
+    <div>
+      <strong>Alena Kirsanova</strong><br>
+      <span class="subtitle">6 місяців тому</span>
+    </div>
+  </div>
+  <p class="stars">★★★★★</p>
+  <p class="feedback">Вчу англійську мову вже 8 місяців зі Світланою у школі Step by Step — чудовий викладач! Гарно пояснює, завжди підтримує, уроки цікаві та ефективні. Тепер я легко спілкуюсь з іноземцями.</p>
+</div>
+
+    <div class="testimonial-card">
+      <div class="testimonial-header">
+        <img src="unnamed (2).png" alt="Вікторія Бай" class="avatar">
+        <div>
+          <strong>Viktoriia Bai</strong><br>
+          <span class="subtitle">рік тому</span>
+        </div>
+      </div>
+      <p class="stars">★★★★★</p>
+      <p class="feedback">Рекомендую цю мовну школу! Моя донька з великим задоволенням ходить на заняття. Результати й досягнення мене вражають. Дякуємо за вашу працю ❤️</p>
+    </div>
+
+    <div class="testimonial-card">
+      <div class="testimonial-header">
+        <img src="unnamed (3).png" alt="Олена Т." class="avatar">
+        <div>
+          <strong>Олена Т.</strong><br>
+          <span class="subtitle">новий відгук</span>
+        </div>
+      </div>
+      <p class="stars">★★★★★</p>
+      <p class="feedback">Пані Тетяна допомогла доньці досягнути успіхів в навчанні. Тепер донька отримує найвищі бали з англійської — ми дуже вдячні!</p>
+    </div>
+
+  </div>
+
+
+<footer class="site-footer">
+  <p>© 2025 Step by Step | Вроцлав, Pl. Solidarności 1/3/5, лок. 424</p>
+  <p>Email: stepbystepwroclawpl@gmail.com</p>
+</footer>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+  AOS.init();
+</script>
+<script>
+  document.querySelectorAll('.faq-question').forEach(button => {
+    button.addEventListener('click', () => {
+      const faqItem = button.parentElement;
+      faqItem.classList.toggle('active');
+    });
+  });
+</script>
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js" defer></script>
+<script defer>
+window.addEventListener('DOMContentLoaded', () => {
+  // 1) EmailJS init
+  emailjs.init("TzVjmgBT4lCRkRnVt"); // public key
+
+  // 2) Знайти форму на сторінці
+  const form = document.getElementById('contact-form') 
+            || document.querySelector('form#contact-form') 
+            || document.forms[0];
+
+  if (!form) {
+    console.error('contact-form not found');
+    return;
+  }
+
+  // 3) Підставити дані з URL (stepbystep.html?name=...&email=...&phone=...)
+  const params = new URLSearchParams(location.search);
+  if (params.get('name'))  form.name.value  = params.get('name');
+  if (params.get('email')) form.email.value = params.get('email');
+  if (params.get('phone')) form.phone.value = params.get('phone');
+   if (params.get('message')) form.message.value = params.get('message');
+
+  // 4) Відправка
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const btn = form.querySelector('.btn-send');
+    const original = btn.textContent;
+    btn.disabled = true; btn.textContent = 'Відправляю…';
+
+    const data = {
+      name:    form.name.value,
+      email:   form.email.value,
+      phone:   form.phone.value,
+      message: form.message.value || ''
+    };
+
+    try {
+      await emailjs.send("service_bnb08ij", "template_14fxmya", data);
+      btn.textContent = "Надіслано ✅";
+      form.reset();
+    } catch (err) {
+      console.error(err);
+      btn.textContent = "Помилка, спробуйте ще раз!!";
+    } finally {
+      setTimeout(() => {
+        btn.disabled = false;
+        btn.textContent = original;
+      }, 2000);
+    }
+  });
+});
+</script>
+</body>
+</html>
+
